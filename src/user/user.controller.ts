@@ -1,10 +1,11 @@
-import { Body, Controller, Delete, Get, Param, ParseIntPipe, Patch, Post } from '@nestjs/common';
+import { Body, Controller, Delete, Get, Param, ParseIntPipe, Patch, Post, Put, UseGuards } from '@nestjs/common';
 import { UserService } from './user.service';
 import { UserRegisterDto } from './dto/user-register.dto';
 import { UserEntity } from './entites/user.entity/user.entity';
 import { LoginCredentialsDto } from './dto/login-credentials.dto';
 import { UpdateUserDto } from './dto/Update-user.dto';
 import { UpdateUserPasswordDto } from './dto/update-user-password.dto';
+import { JwtAuthGuard } from './guards/jwt-auth.guard';
 
 @Controller('user')
 export class UserController {
@@ -12,6 +13,7 @@ export class UserController {
         private userService: UserService
     ){}
 
+    //@UseGuards(JwtAuthGuard)
     @Get()
     async getAllUser():Promise<UserEntity[]>{
         return await this.userService.getAllUser();
@@ -51,21 +53,21 @@ export class UserController {
     }
     
 
-    @Patch(':id')
-    async changeUser(
-        @Body() updateUserDto: UpdateUserDto,
-        @Param('id', ParseIntPipe) id: number,
-        //@User() user
-    ): Promise<UserEntity>{
-        return await this.userService.changeUser(id, updateUserDto);
-    }
-
     @Delete(':id')
     async softDeleteClient(
         @Param('id', ParseIntPipe) id: number,
         //@User() user
     ){
         return await this.userService.softDeleteUser(id);
+    }
+
+    @Put('updateUser/:id')
+    async updateUser(
+        @Body() updateUserDto: UpdateUserDto,
+        @Param('id', ParseIntPipe) id: number,
+        //@User() user
+    ): Promise<UserEntity>{
+        return await this.userService.updateUser(id, updateUserDto);
     }
 
     @Get('restore/:id')

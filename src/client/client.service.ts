@@ -17,14 +17,18 @@ export class ClientService {
         private userService: UserService
     ){}
 
-    async getClients(user): Promise<ClientEntity[]>{
-        if (user.role === UserRoleEnum.ADMIN) {
-            return await this.clientRepository.find();
-        }
-        return await this.clientRepository.findBy({user:user});
+    async getClients(): Promise<ClientEntity[]>{
+        return await this.clientRepository.find();
     }
 
-    async findClientById(id: number, user){
+    // async getClients(user): Promise<ClientEntity[]>{
+    //     if (user.role === UserRoleEnum.ADMIN) {
+    //         return await this.clientRepository.find();
+    //     }
+    //     return await this.clientRepository.findBy({user:user});
+    // }
+
+    async findClientById2(id: number, user){
         const client = await this.clientRepository.findOne({where:{id:id}});
         if (! client) {
             throw new NotFoundException(`Le client d'id ${id} n'existe pas`);
@@ -45,6 +49,14 @@ export class ClientService {
 
     }
 
+    async findClientById(id: number){
+        const client = await this.clientRepository.findOne({where:{id:id}});
+        if (! client) {
+            throw new NotFoundException(`Le user d'id ${id} n'existe pas`);
+        }
+        return client;
+    }
+
     async addClient(client: AddClientDto, user):Promise<ClientEntity>{
         //Creation d'un client a partir de mon ClientDto
         const newClient = this.clientRepository.create(client);
@@ -53,7 +65,7 @@ export class ClientService {
         return await this.clientRepository.save(newClient);
     }
 
-    async updateClient(id: number, client: UpdateClientDto, user): Promise<ClientEntity>{
+    async updateClient(id: number, client: UpdateClientDto): Promise<ClientEntity>{
         //...client : c'est l'operateur "split" il va me permetre de decompose l'objet en l'ensemble de ses elements 
         //On récupére le client d'id id et ensuite on remplace les anciennes valeurs de ce client
         // par ceux du client passé en paramètre
@@ -65,12 +77,15 @@ export class ClientService {
         if (! newClient) {
             throw new NotFoundException(`Le client d'id ${id} n'existe pas`);
         }
-        if (this.userService.isOwnerOrAdmin(newClient, user)) {
+        else{
             // On va sauvegarder la nouvelle entité donc le nouveau client
-        return await this.clientRepository.save(newClient);   
-        }else{
-            throw new UnauthorizedException();
+        return await this.clientRepository.save(newClient);
         }
+        // if (this.userService.isOwnerOrAdmin(newClient, user)) {
+        // return await this.clientRepository.save(newClient);   
+        // }else{
+        //     throw new UnauthorizedException();
+        // }
     }
 
     updateClient2(updateCriteria, client: UpdateClientDto){

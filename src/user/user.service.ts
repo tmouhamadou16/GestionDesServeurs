@@ -105,7 +105,7 @@ export class UserService {
     }
 
 
-    async changeUser(id: number, user: UpdateUserDto): Promise<UserEntity>{
+    async updateUser(id: number, user: UpdateUserDto): Promise<UserEntity>{
         //...user : c'est l'operateur "split" il va me permetre de decompose l'objet en l'ensemble de ses elements 
         //On récupére le user d'id id et ensuite on remplace les anciennes valeurs de ce user
         // par ceux du user passé en paramètre

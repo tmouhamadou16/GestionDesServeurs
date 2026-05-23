@@ -1,4 +1,4 @@
-import { Body, Controller, Delete, Get, Param, ParseIntPipe, Patch, Post, Req, UseGuards } from '@nestjs/common';
+import { Body, Controller, Delete, Get, Param, ParseIntPipe, Patch, Post, Put, Req, UseGuards } from '@nestjs/common';
 import { ClientService } from './client.service';
 import { ClientEntity } from './entities/client.entity/client.entity';
 import { AddClientDto } from './dto/Add-client.dto';
@@ -13,17 +13,17 @@ import { UserEntity } from 'src/user/entites/user.entity/user.entity';
 export class ClientController {
     constructor(private clientService: ClientService){}
 
-    
-    @UseGuards(JwtAuthGuard)
+
+    @UseGuards(JwtAuthGuard) 
     @Get()
     async getClients(
-        @User() user
+        //@User() user
         //@Req() request: Request
     ):Promise<ClientEntity[]>{
         //const user = request.user;
         //console.log(user);
-        return await this.clientService.getClients(user);
-        //return await this.clientService.getClients();
+        //return await this.clientService.getClients(user);
+        return await this.clientService.getClients();
     }
 
     @UseGuards(JwtAuthGuard)
@@ -32,7 +32,7 @@ export class ClientController {
         @Body() addClientDto: AddClientDto,
         @Req() request: Request
     ):Promise<ClientEntity>{
-        console.log('user extracted from Request :', request.user);
+        //console.log('user extracted from Request :', request.user);
         const user = request.user;
       return await this.clientService.addClient(addClientDto, user);
     }
@@ -61,23 +61,32 @@ export class ClientController {
     //     return await this.clientService.deleteClient(id);
     // }
 
-    @UseGuards(JwtAuthGuard)
+    // @UseGuards(JwtAuthGuard)
+    // @Get(':id')
+    // async getClientById2(
+    //     @Param('id', ParseIntPipe) id,
+    //     @User() user
+    // ):Promise<ClientEntity>{
+    //     return await this.clientService.findClientById2(id, user);
+    // }
+
+
+    //@UseGuards(JwtAuthGuard)
     @Get(':id')
-    async getClient(
+    async getClientById(
         @Param('id', ParseIntPipe) id,
-        @User() user
     ):Promise<ClientEntity>{
-        return await this.clientService.findClientById(id, user);
+        return await this.clientService.findClientById(id);
     }
 
     @UseGuards(JwtAuthGuard)
-    @Patch(':id')
+    @Put(':id')
     async updateClient(
         @Body() updateClientDto: UpdateClientDto,
-        @Param('id', ParseIntPipe) id: number,
+        @Param('id', ParseIntPipe) id,
         @User() user
     ): Promise<ClientEntity>{
-        return await this.clientService.updateClient(id, updateClientDto, user);
+        return await this.clientService.updateClient(id, updateClientDto);
     }
 
 

@@ -17,9 +17,42 @@ export class MesureEntity extends TimestampEntities{
     @Column()
     mache: string
 
-    // @ManyToOne(
-    //     type => ClientEntity,
-    //     (client) => client.mesures
-    // )
-    // client: ClientEntity
+    @Column()
+    tourM: string
+
+    @Column()
+    poitrine: string
+
+    @Column()
+    taille: string
+
+    @Column()
+    longueurB: string
+
+    @Column()
+    longueurGB: string
+
+    @Column()
+    ceinture: string
+
+    @Column()
+    hanche: string
+
+    @Column()
+    fesse: string
+
+    @Column()
+    cuisse: string
+
+    @Column()
+    genou: string
+
+    @Column()
+    pantalonL: string
+
+    @Column()
+    bas: string
+
+    @ManyToOne(() => ClientEntity, (clientEntity) => clientEntity.mesures)
+    client: ClientEntity;
 }

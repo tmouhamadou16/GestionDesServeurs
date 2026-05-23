@@ -31,10 +31,9 @@ export class ClientEntity extends TimestampEntities{
     )
     user: UserEntity;
 
-    // @OneToMany(
-    //     type => MesureEntity,
-    //     (mesure) => mesure.client
-    // )
-    // mesures: MesureEntity[];
+
+    @OneToMany(() => MesureEntity, (mesureEntity) => mesureEntity.client)
+    mesures: MesureEntity[];
+    
 }
 
